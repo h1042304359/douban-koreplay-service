@@ -1,0 +1,1 @@
+{"description":"Douban hot-list / review service for Koreplay zhuiju plugin (Vercel Serverless Functions + Netlify Functions, no dependencies)","engines":{"node":">=18"},"name":"douban-koreplay-service","private":true,"version":"1.1.0"}

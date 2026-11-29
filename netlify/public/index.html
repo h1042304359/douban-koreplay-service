@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>Douban service for Koreplay</title></head>
+<body>
+<h1>Douban service for Koreplay</h1>
+<p>ok — douban-koreplay-service is running. Fill this root address (no trailing /hot) into Koreplay: Settings → 追更与剧评 → 豆瓣剧评.</p>
+<ul>
+<li><code>GET /hot?type=tv|movie&amp;category=国产剧&amp;start=0&amp;limit=20</code></li>
+<li><code>GET /hot/movie , /hot/tv</code></li>
+<li><code>GET /detail?id=35235320 , /subject/35235320</code></li>
+<li><code>GET /interests?id=35235320 (short reviews)</code></li>
+<li><code>GET /reviews?id=35235320 (long reviews)</code></li>
+<li><code>GET /search?q=功夫</code></li>
+<li><code>GET /recommend?type=tv|movie</code></li>
+<li><code>GET /categories?type=tv|movie</code></li>
+<li><code>GET /top250?start=0</code></li>
+</ul>
+</body>
+</html>

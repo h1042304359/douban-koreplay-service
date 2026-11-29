@@ -1,0 +1,184 @@
+# Netlify deployment for douban-koreplay-service.
+# Same repo also deploys on Vercel (see vercel.json) — the two configs
+# are independent; each platform only reads its own file.
+# Functions live in netlify/functions/ and are thin wrappers around
+# the shared handlers in api/ (see netlify/functions/*.js).
+
+[build]
+  # Static site root: a small health page. All API traffic is rewritten
+  # to functions below, so no API code is served as static files.
+  publish = "netlify/public"
+  functions = "netlify/functions"
+
+# ---- Main routes (same paths as the Vercel deployment) ----
+# Root: serve the service-info JSON (api/index.js) instead of the static
+# health page, so Koreplay's connection test sees ok:true.
+[[redirects]]
+  from = "/"
+  to = "/.netlify/functions/index"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/hot"
+  to = "/.netlify/functions/hot"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/hot/movie"
+  to = "/.netlify/functions/hot?kind=movie"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/hot/tv"
+  to = "/.netlify/functions/hot?kind=tv"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/reviews"
+  to = "/.netlify/functions/reviews"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/interests"
+  to = "/.netlify/functions/interests"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/detail"
+  to = "/.netlify/functions/detail"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/subject/:id"
+  to = "/.netlify/functions/subject?id=:id"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/search"
+  to = "/.netlify/functions/search"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/recommend"
+  to = "/.netlify/functions/recommend"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/top250"
+  to = "/.netlify/functions/top250"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/categories"
+  to = "/.netlify/functions/categories"
+  status = 200
+  force = true
+
+# ---- /api/* parity (same as Vercel's /api/*.js paths) ----
+[[redirects]]
+  from = "/api/hot"
+  to = "/.netlify/functions/hot"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/detail"
+  to = "/.netlify/functions/detail"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/subject/:id"
+  to = "/.netlify/functions/subject?id=:id"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/interests"
+  to = "/.netlify/functions/interests"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/reviews"
+  to = "/.netlify/functions/reviews"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/search"
+  to = "/.netlify/functions/search"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/recommend"
+  to = "/.netlify/functions/recommend"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/top250"
+  to = "/.netlify/functions/top250"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/categories"
+  to = "/.netlify/functions/categories"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/index"
+  to = "/.netlify/functions/index"
+  status = 200
+  force = true
+
+# ---- x1ao4/douban-api style aliases (same as vercel.json) ----
+[[redirects]]
+  from = "/api/douban/movie/hot"
+  to = "/.netlify/functions/hot?kind=movie"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/douban/movie/hot/:type"
+  to = "/.netlify/functions/hot?kind=movie&category=:type"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/douban/movie/recent_hot"
+  to = "/.netlify/functions/hot?kind=movie"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/douban/tv/drama"
+  to = "/.netlify/functions/hot?kind=tv"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/douban/tv/drama/:type"
+  to = "/.netlify/functions/hot?kind=tv&category=:type"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/douban/tv/recent_hot"
+  to = "/.netlify/functions/hot?kind=tv"
+  status = 200
+  force = true
